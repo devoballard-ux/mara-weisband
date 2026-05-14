@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mara Weisband</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black:   #0c0c0c;
+      --offblk:  #141414;
+      --gold:    #b8973a;
+      --gold2:   #d4ae56;
+      --white:   #f2ede6;
+      --muted:   #6b6660;
+      --border:  rgba(184,151,58,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 200;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 32px 52px;
+      transition: background 0.4s, padding 0.4s;
+    }
+    nav.scrolled { background: rgba(12,12,12,0.92); backdrop-filter: blur(12px); padding: 22px 52px; }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 100;
+      font-size: 15px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .nav-logo:hover { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(242,237,230,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    /* ─── PAGE SHELL ─── */
+    .page { display: none; }
+    .page.active { display: block; animation: pageFade 0.5s ease; }
+    @keyframes pageFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ─── HERO ─── */
+    .hero-wrap {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: brightness(0.7) contrast(1.05);
+      transition: transform 10s ease;
+    }
+    .hero-wrap:hover .hero-img { transform: scale(1.03); }
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at center, transparent 30%, rgba(12,12,12,0.6) 100%),
+        linear-gradient(to bottom, rgba(12,12,12,0.25) 0%, transparent 40%, transparent 55%, rgba(12,12,12,0.85) 100%);
+    }
+    .hero-text {
+      position: absolute;
+      bottom: 80px; left: 64px;
+    }
+    .hero-name {
+      font-weight: 100;
+      font-size: clamp(60px, 9vw, 120px);
+      letter-spacing: -0.01em;
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-name span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.45em;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--gold2);
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      color: rgba(242,237,230,0.4);
+    }
+    .hero-scroll {
+      position: absolute;
+      right: 52px; bottom: 80px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: rgba(242,237,230,0.3);
+      font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.35; } 50% { opacity: 1; }
+    }
+
+    /* ─── HOME STRIP ─── */
+    .home-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      height: 70vh; min-height: 380px;
+      overflow: hidden;
+    }
+    .strip-img { overflow: hidden; }
+    .strip-img img { width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(8%) contrast(1.05); }
+    .strip-copy {
+      background: var(--offblk);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 72px 64px;
+    }
+    .strip-tag {
+      font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+    }
+    .strip-headline {
+      font-weight: 100;
+      font-size: clamp(22px, 2.8vw, 36px);
+      line-height: 1.55;
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      transition: opacity 0.3s; cursor: pointer;
+    }
+    .text-link:hover { opacity: 0.6; }
+
+    /* ─── REEL PAGE ─── */
+    .page-inner { padding: 160px 64px 100px; min-height: 100vh; }
+
+    .page-eyebrow {
+      font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .page-eyebrow::after { content:''; flex:0 0 30px; height:1px; background:var(--gold); opacity:0.4; }
+    .page-title {
+      font-weight: 100;
+      font-size: clamp(40px, 5.5vw, 72px);
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 60px;
+    }
+    .page-title em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(242,237,230,0.4);
+      font-size: 0.8em;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%; max-width: 1100px;
+      padding-bottom: min(56.25%, 619px);
+      background: var(--offblk);
+      overflow: hidden;
+    }
+    .video-wrap iframe, .video-wrap video {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    }
+    .video-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px;
+      cursor: pointer;
+    }
+    .play-ring {
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,151,58,0.45);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .video-placeholder:hover .play-ring { border-color: var(--gold); transform: scale(1.08); }
+    .play-ring svg { margin-left: 4px; }
+    .video-placeholder p {
+      font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .reel-note {
+      margin-top: 22px;
+      font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
+    }
+    .reel-note a { color: var(--gold); text-decoration: none; cursor: pointer; }
+
+    .stats-row {
+      display: flex;
+      margin-top: 80px;
+      max-width: 560px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      gap: 0;
+    }
+    .stat { flex: 1; }
+    .stat + .stat { padding-left: 40px; border-left: 1px solid var(--border); }
+    .stat-num { font-weight: 100; font-size: 52px; color: var(--white); line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--muted); }
+
+    /* ─── ABOUT PAGE ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+      max-width: 1200px;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(10%) contrast(1.05);
+      display: block;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 18px; right: -18px; bottom: -18px; left: 18px;
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+    .about-bio {
+      font-weight: 200;
+      font-size: 22px;
+      line-height: 1.65;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .about-bio em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold2);
+    }
+    .about-body {
+      font-size: 14px; font-weight: 200;
+      line-height: 1.95;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .credits-block { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .credits-eyebrow {
+      font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .credit-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: border-color 0.3s;
+    }
+    .credit-row:hover { border-bottom-color: var(--border); }
+    .credit-row:last-child { border-bottom: none; }
+    .credit-title { font-size: 14px; font-weight: 300; color: var(--white); }
+    .credit-meta { font-size: 11px; font-weight: 200; color: var(--muted); }
+
+    /* ─── CONTACT PAGE ─── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 120px;
+      max-width: 1100px;
+      align-items: start;
+    }
+    .contact-intro {
+      font-size: 14px; font-weight: 200;
+      line-height: 1.9; color: var(--muted);
+      margin-bottom: 48px;
+    }
+    .contact-direct { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; flex-direction: column; gap: 6px; }
+    .contact-item-label {
+      font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-item a, .contact-item span {
+      font-size: 15px; font-weight: 200;
+      color: var(--white); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-item a:hover { color: var(--gold); }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; }
+    .field {
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: border-color 0.3s;
+    }
+    .field:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+    .field:focus-within { border-bottom-color: var(--gold); }
+    .field label {
+      display: block;
+      font-size: 9px; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--muted);
+      padding: 20px 0 0;
+      transition: color 0.3s;
+    }
+    .field:focus-within label { color: var(--gold); }
+    .field input, .field textarea, .field select {
+      width: 100%; border: none; outline: none;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px; font-weight: 200;
+      padding: 8px 0 20px;
+      resize: none;
+      -webkit-appearance: none;
+    }
+    .field select option { background: #1a1a1a; }
+    .field textarea { min-height: 100px; }
+    .field select { cursor: pointer; }
+
+    .form-btn {
+      margin-top: 40px;
+      align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px; font-weight: 300;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none; padding: 16px 36px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .form-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+    .form-success {
+      display: none;
+      margin-top: 32px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--gold2);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 64px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-weight: 100; font-size: 12px;
+      letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-copy { font-size: 11px; color: var(--muted); font-weight: 200; }
+
+    /* ─── REVEAL ─── */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .rv.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.22s; }
+    .d3 { transition-delay: 0.36s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 24px; }
+      .nav-links { gap: 20px; }
+      .page-inner { padding: 120px 24px 72px; }
+      .hero-text { left: 28px; bottom: 56px; }
+      .hero-scroll { right: 28px; bottom: 56px; }
+      .home-strip { grid-template-columns: 1fr; height: auto; }
+      .strip-img { height: 55vw; min-height: 240px; }
+      .strip-copy { padding: 52px 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap::before { display: none; }
+      .contact-layout { grid-template-columns: 1fr; gap: 56px; }
+      footer { flex-direction: column; gap: 12px; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" onclick="show('home')">Mara Weisband</a>
+    <ul class="nav-links">
+      <li><a onclick="show('home')" id="lk-home" class="active">Home</a></li>
+      <li><a onclick="show('reel')" id="lk-reel">Reel</a></li>
+      <li><a onclick="show('about')" id="lk-about">About</a></li>
+      <li><a onclick="show('contact')" id="lk-contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HOME ══ -->
+  <div id="home" class="page active">
+    <div class="hero-wrap">
+      <!--
+        HEADSHOT 1 ── replace this src with Mara's actual photo.
+        Best: tall portrait, face in upper half.
+      -->
+      <img class="hero-img"
+        src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=85"
+        alt="Mara Weisband" />
+      <div class="hero-vignette"></div>
+      <div class="hero-text">
+        <h1 class="hero-name">
+          <span>Actress</span>
+          Mara<br>Weisband
+        </h1>
+        <p class="hero-sub">Film &nbsp;·&nbsp; Television &nbsp;·&nbsp; Theatre</p>
+      </div>
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+
+    <div class="home-strip">
+      <div class="strip-img">
+        <!--
+          HEADSHOT 2 ── replace this src too.
+        -->
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=85"
+          alt="Mara Weisband" />
+      </div>
+      <div class="strip-copy">
+        <p class="strip-tag">Los Angeles</p>
+        <p class="strip-headline">Committed to authentic storytelling and the full truth of every character.</p>
+        <a class="text-link" onclick="show('reel')">
+          View Demo Reel
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <footer>
+      <span class="footer-logo">Mara Weisband</span>
+      <span class="footer-copy">© 2024 · itsmara.com</span>
+    </footer>
+  </div>
+
+  <!-- ══ REEL ══ -->
+  <div id="reel" class="page">
+    <div class="page-inner">
+      <div class="rv">
+        <div class="page-eyebrow">Featured Work</div>
+        <h2 class="page-title">Demo <em>Reel</em></h2>
+      </div>
+
+      <div class="video-wrap rv d1">
+        <!--
+          ════════════════════════════════════════════
+          EMBED YOUR REEL HERE.
+          Delete the .video-placeholder div and replace with:
+
+          YouTube:
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0&modestbranding=1"
+                  allowfullscreen></iframe>
+
+          Vimeo:
+          <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID?color=b8973a&title=0&byline=0"
+                  allowfullscreen></iframe>
+          ════════════════════════════════════════════
+        -->
+        <div class="video-placeholder">
+          <div class="play-ring">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <polygon points="6,3 20,12 6,21" fill="rgba(184,151,58,0.85)"/>
+            </svg>
+          </div>
+          <p>Demo Reel — 2024</p>
+        </div>
+      </div>
+
+      <p class="reel-note rv d2">
+        Replace the placeholder above with your YouTube or Vimeo embed link.<br>
+        Need help? <a onclick="show('contact')">Get in touch.</a>
+      </p>
+
+      <div class="stats-row rv d3">
+        <div class="stat">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Film & TV Credits</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Stage Productions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">LA</div>
+          <div class="stat-label">Based</div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span class="footer-logo">Mara Weisband</span>
+      <span class="footer-copy">© 2024 · itsmara.com</span>
+    </footer>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <div id="about" class="page">
+    <div class="page-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap rv">
+          <!--
+            PHOTO ── replace with Mara's preferred headshot.
+          -->
+          <img class="about-img-main"
+            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=85"
+            alt="Mara Weisband" />
+        </div>
+
+        <div>
+          <div class="page-eyebrow rv">About</div>
+          <h2 class="page-title rv d1" style="margin-bottom:36px;">Mara<br><em>Weisband</em></h2>
+
+          <p class="about-bio rv d2">
+            A Los Angeles–based actress with a gift for <em>complex, fully realized characters</em>
+            and an instinct for emotional truth.
+          </p>
+          <p class="about-body rv d3">
+            Mara brings deep commitment and specificity to every role — from grounded dramatic work to sharp comedic timing. Trained in both classical theatre and contemporary film technique, she moves fluidly between stage, screen, and commercial work.
+          </p>
+          <p class="about-body rv">
+            Her performances are defined by presence, physical intelligence, and an innate ability to listen. When she's not on set or in rehearsal, she's developing new projects with the LA independent filmmaking community.
+          </p>
+
+          <div class="credits-block rv">
+            <div class="credits-eyebrow">Selected Credits</div>
+            <!-- Replace with Mara's real credits -->
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Network / Studio</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Network / Studio</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Network / Studio</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Theatre</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Theatre</span>
+            </div>
+            <div class="credit-row">
+              <span class="credit-title">Production Title</span>
+              <span class="credit-meta">Role · Commercial / Print</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span class="footer-logo">Mara Weisband</span>
+      <span class="footer-copy">© 2024 · itsmara.com</span>
+    </footer>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div id="contact" class="page">
+    <div class="page-inner">
+      <div class="rv">
+        <div class="page-eyebrow">Get In Touch</div>
+        <h2 class="page-title">Contact</h2>
+      </div>
+
+      <div class="contact-layout">
+        <div class="rv">
+          <p class="contact-intro">For casting inquiries, representation,<br>collaborations, and press.</p>
+          <div class="contact-direct">
+            <div class="contact-item">
+              <span class="contact-item-label">Management</span>
+              <a href="mailto:management@itsmara.com">management@itsmara.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Website</span>
+              <a href="http://www.itsmara.com" target="_blank">itsmara.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Based In</span>
+              <span>Los Angeles, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form rv d1" onsubmit="handleForm(event)">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" required />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" required />
+          </div>
+          <div class="field">
+            <label for="f-subj">Inquiry Type</label>
+            <select id="f-subj">
+              <option value="" disabled selected></option>
+              <option>Casting Inquiry</option>
+              <option>Representation</option>
+              <option>Collaboration</option>
+              <option>Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" required></textarea>
+          </div>
+          <button class="form-btn" type="submit">
+            Send
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <p class="form-success" id="form-ok">Thank you — I'll be in touch soon.</p>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <span class="footer-logo">Mara Weisband</span>
+      <span class="footer-copy">© 2024 · itsmara.com</span>
+    </footer>
+  </div>
+
+  <script>
+    const PAGES = ['home','reel','about','contact'];
+
+    function show(id) {
+      PAGES.forEach(p => {
+        const pg = document.getElementById(p);
+        const lk = document.getElementById('lk-' + p);
+        if (p === id) {
+          pg.classList.add('active');
+          pg.style.display = 'block';
+        } else {
+          pg.classList.remove('active');
+          pg.style.display = 'none';
+        }
+        if (lk) lk.classList.toggle('active', p === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      // reset + re-trigger reveals
+      document.querySelectorAll('.rv').forEach(el => el.classList.remove('in'));
+      setTimeout(doReveal, 60);
+    }
+
+    // Scroll style for nav
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Reveal
+    function doReveal() {
+      document.querySelectorAll('.rv:not(.in)').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('in');
+      });
+    }
+    window.addEventListener('scroll', doReveal);
+    setTimeout(doReveal, 100);
+
+    // Form
+    function handleForm(e) {
+      e.preventDefault();
+      e.target.querySelectorAll('.field, .form-btn').forEach(el => el.style.display = 'none');
+      document.getElementById('form-ok').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
