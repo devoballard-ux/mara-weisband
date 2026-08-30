@@ -142,8 +142,40 @@
       height: 70vh; min-height: 380px;
       overflow: hidden;
     }
-    .strip-img { overflow: hidden; }
-    .strip-img img { width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(8%) contrast(1.05); }
+
+    /* ─── SLIDESHOW ─── */
+    .strip-slideshow {
+      position: relative;
+      overflow: hidden;
+    }
+    .strip-slideshow img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(8%) contrast(1.05);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .strip-slideshow img.active { opacity: 1; }
+
+    /* Dot indicators */
+    .slideshow-dots {
+      position: absolute;
+      bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 8px;
+      z-index: 2;
+    }
+    .slideshow-dots span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(242,237,230,0.3);
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .slideshow-dots span.active { background: var(--gold); }
+
     .strip-copy {
       background: var(--offblk);
       display: flex; flex-direction: column; justify-content: center;
@@ -302,84 +334,50 @@
     .credit-meta { font-size: 11px; font-weight: 200; color: var(--muted); }
 
     /* ─── CONTACT PAGE ─── */
-    .contact-layout {
+    .contact-layout-new {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 120px;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
       max-width: 1100px;
-      align-items: start;
+      align-items: center;
     }
+    .contact-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-img-wrap img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(10%) contrast(1.05);
+      display: block;
+    }
+    .contact-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 18px; right: -18px; bottom: -18px; left: 18px;
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 0; }
     .contact-intro {
       font-size: 14px; font-weight: 200;
       line-height: 1.9; color: var(--muted);
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
-    .contact-direct { display: flex; flex-direction: column; gap: 28px; }
-    .contact-item { display: flex; flex-direction: column; gap: 6px; }
+    .contact-direct { display: flex; flex-direction: column; gap: 36px; }
+    .contact-item { display: flex; flex-direction: column; gap: 8px; }
     .contact-item-label {
       font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
-      color: var(--muted);
+      color: var(--gold);
     }
     .contact-item a, .contact-item span {
-      font-size: 15px; font-weight: 200;
+      font-size: 16px; font-weight: 200;
       color: var(--white); text-decoration: none;
       transition: color 0.3s;
     }
     .contact-item a:hover { color: var(--gold); }
-
-    /* Form */
-    .contact-form { display: flex; flex-direction: column; }
-    .field {
-      position: relative;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      transition: border-color 0.3s;
-    }
-    .field:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
-    .field:focus-within { border-bottom-color: var(--gold); }
-    .field label {
-      display: block;
-      font-size: 9px; letter-spacing: 0.45em; text-transform: uppercase;
-      color: var(--muted);
-      padding: 20px 0 0;
-      transition: color 0.3s;
-    }
-    .field:focus-within label { color: var(--gold); }
-    .field input, .field textarea, .field select {
-      width: 100%; border: none; outline: none;
-      background: transparent;
-      color: var(--white);
-      font-family: 'Outfit', sans-serif;
-      font-size: 15px; font-weight: 200;
-      padding: 8px 0 20px;
-      resize: none;
-      -webkit-appearance: none;
-    }
-    .field select option { background: #1a1a1a; }
-    .field textarea { min-height: 100px; }
-    .field select { cursor: pointer; }
-
-    .form-btn {
-      margin-top: 40px;
-      align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 14px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 11px; font-weight: 300;
-      letter-spacing: 0.4em; text-transform: uppercase;
-      color: var(--black);
-      background: var(--gold);
-      border: none; padding: 16px 36px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .form-btn:hover { background: var(--gold2); transform: translateY(-1px); }
-    .form-success {
-      display: none;
-      margin-top: 32px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 20px;
-      color: var(--gold2);
-    }
 
     /* ─── FOOTER ─── */
     footer {
@@ -409,11 +407,12 @@
       .hero-text { left: 28px; bottom: 56px; }
       .hero-scroll { right: 28px; bottom: 56px; }
       .home-strip { grid-template-columns: 1fr; height: auto; }
-      .strip-img { height: 55vw; min-height: 240px; }
+      .strip-slideshow { height: 55vw; min-height: 240px; }
       .strip-copy { padding: 52px 28px; }
       .about-grid { grid-template-columns: 1fr; gap: 48px; }
       .about-img-wrap::before { display: none; }
-      .contact-layout { grid-template-columns: 1fr; gap: 56px; }
+      .contact-layout-new { grid-template-columns: 1fr; gap: 52px; }
+      .contact-img-wrap::before { display: none; }
       footer { flex-direction: column; gap: 12px; padding: 32px 24px; }
     }
   </style>
@@ -434,13 +433,7 @@
   <!-- ══ HOME ══ -->
   <div id="home" class="page active">
     <div class="hero-wrap">
-      <!--
-        HEADSHOT 1 ── replace this src with Mara's actual photo.
-        Best: tall portrait, face in upper half.
-      -->
-      <img class="hero-img"
-        src="mara01.jpg"
-        alt="Mara Weisband" />
+      <img class="hero-img" src="mara01.jpg" alt="Mara Weisband" />
       <div class="hero-vignette"></div>
       <div class="hero-text">
         <h1 class="hero-name">
@@ -456,12 +449,18 @@
     </div>
 
     <div class="home-strip">
-      <div class="strip-img">
-        <!--
-          HEADSHOT 2 ── replace this src too.
-        -->
-        <img src="mara03.jpg"
-          alt="Mara Weisband" />
+      <!-- Slideshow cycling through mara03–06 -->
+      <div class="strip-slideshow" id="homeSlideshow">
+        <img src="mara03.jpg" alt="Mara Weisband" class="active" />
+        <img src="mara04.jpg" alt="Mara Weisband" />
+        <img src="mara05.jpg" alt="Mara Weisband" />
+        <img src="mara06.jpg" alt="Mara Weisband" />
+        <div class="slideshow-dots" id="slideshowDots">
+          <span class="active" onclick="goToSlide(0)"></span>
+          <span onclick="goToSlide(1)"></span>
+          <span onclick="goToSlide(2)"></span>
+          <span onclick="goToSlide(3)"></span>
+        </div>
       </div>
       <div class="strip-copy">
         <p class="strip-tag">Los Angeles</p>
@@ -476,7 +475,7 @@
     </div>
     <footer>
       <span class="footer-logo">Mara Weisband</span>
-      <span class="footer-copy">© 2024 · itsmara.com</span>
+      <span class="footer-copy">© 2025 · itsmara.org</span>
     </footer>
   </div>
 
@@ -490,7 +489,6 @@
 
       <div class="video-wrap rv d1">
         <!--
-          ════════════════════════════════════════════
           EMBED YOUR REEL HERE.
           Delete the .video-placeholder div and replace with:
 
@@ -501,7 +499,6 @@
           Vimeo:
           <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID?color=b8973a&title=0&byline=0"
                   allowfullscreen></iframe>
-          ════════════════════════════════════════════
         -->
         <div class="video-placeholder">
           <div class="play-ring">
@@ -509,7 +506,7 @@
               <polygon points="6,3 20,12 6,21" fill="rgba(184,151,58,0.85)"/>
             </svg>
           </div>
-          <p>Demo Reel — 2024</p>
+          <p>Demo Reel — 2025</p>
         </div>
       </div>
 
@@ -535,7 +532,7 @@
     </div>
     <footer>
       <span class="footer-logo">Mara Weisband</span>
-      <span class="footer-copy">© 2024 · itsmara.com</span>
+      <span class="footer-copy">© 2025 · itsmara.org</span>
     </footer>
   </div>
 
@@ -544,12 +541,7 @@
     <div class="page-inner">
       <div class="about-grid">
         <div class="about-img-wrap rv">
-          <!--
-            PHOTO ── replace with Mara's preferred headshot.
-          -->
-          <img class="about-img-main"
-            src="mara02.jpg"
-            alt="Mara Weisband" />
+          <img class="about-img-main" src="mara02.jpg" alt="Mara Weisband" />
         </div>
 
         <div>
@@ -569,7 +561,6 @@
 
           <div class="credits-block rv">
             <div class="credits-eyebrow">Selected Credits</div>
-            <!-- Replace with Mara's real credits -->
             <div class="credit-row">
               <span class="credit-title">Production Title</span>
               <span class="credit-meta">Role · Network / Studio</span>
@@ -600,7 +591,7 @@
     </div>
     <footer>
       <span class="footer-logo">Mara Weisband</span>
-      <span class="footer-copy">© 2024 · itsmara.com</span>
+      <span class="footer-copy">© 2025 · itsmara.org</span>
     </footer>
   </div>
 
@@ -612,17 +603,21 @@
         <h2 class="page-title">Contact</h2>
       </div>
 
-      <div class="contact-layout">
-        <div class="rv">
+      <div class="contact-layout-new">
+        <div class="contact-img-wrap rv">
+          <img src="mara03.jpg" alt="Mara Weisband" />
+        </div>
+
+        <div class="contact-info rv d1">
           <p class="contact-intro">For casting inquiries, representation,<br>collaborations, and press.</p>
           <div class="contact-direct">
             <div class="contact-item">
-              <span class="contact-item-label">Management</span>
-              <a href="mailto:management@itsmara.com">management@itsmara.com</a>
+              <span class="contact-item-label">Email</span>
+              <a href="mailto:maraweisband@mac.com">maraweisband@mac.com</a>
             </div>
             <div class="contact-item">
               <span class="contact-item-label">Website</span>
-              <a href="http://www.itsmara.com" target="_blank">itsmara.com</a>
+              <a href="https://www.itsmara.org" target="_blank">itsmara.org</a>
             </div>
             <div class="contact-item">
               <span class="contact-item-label">Based In</span>
@@ -630,44 +625,11 @@
             </div>
           </div>
         </div>
-
-        <form class="contact-form rv d1" onsubmit="handleForm(event)">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input type="text" id="f-name" required />
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input type="email" id="f-email" required />
-          </div>
-          <div class="field">
-            <label for="f-subj">Inquiry Type</label>
-            <select id="f-subj">
-              <option value="" disabled selected></option>
-              <option>Casting Inquiry</option>
-              <option>Representation</option>
-              <option>Collaboration</option>
-              <option>Press</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">Message</label>
-            <textarea id="f-msg" required></textarea>
-          </div>
-          <button class="form-btn" type="submit">
-            Send
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-              <path d="M5 12h14M13 6l6 6-6 6"/>
-            </svg>
-          </button>
-          <p class="form-success" id="form-ok">Thank you — I'll be in touch soon.</p>
-        </form>
       </div>
     </div>
     <footer>
       <span class="footer-logo">Mara Weisband</span>
-      <span class="footer-copy">© 2024 · itsmara.com</span>
+      <span class="footer-copy">© 2025 · itsmara.org</span>
     </footer>
   </div>
 
@@ -688,17 +650,16 @@
         if (lk) lk.classList.toggle('active', p === id);
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
-      // reset + re-trigger reveals
       document.querySelectorAll('.rv').forEach(el => el.classList.remove('in'));
       setTimeout(doReveal, 60);
     }
 
-    // Scroll style for nav
+    // Nav scroll style
     window.addEventListener('scroll', () => {
       document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
     });
 
-    // Reveal
+    // Reveal on scroll
     function doReveal() {
       document.querySelectorAll('.rv:not(.in)').forEach(el => {
         if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('in');
@@ -707,12 +668,25 @@
     window.addEventListener('scroll', doReveal);
     setTimeout(doReveal, 100);
 
-    // Form
-    function handleForm(e) {
-      e.preventDefault();
-      e.target.querySelectorAll('.field, .form-btn').forEach(el => el.style.display = 'none');
-      document.getElementById('form-ok').style.display = 'block';
+    // ─── Slideshow ───
+    let currentSlide = 0;
+    const slideshowImages = document.querySelectorAll('#homeSlideshow img');
+    const dots = document.querySelectorAll('#slideshowDots span');
+
+    function goToSlide(n) {
+      slideshowImages[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = n;
+      slideshowImages[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
     }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slideshowImages.length);
+    }
+
+    // Auto-advance every 4 seconds
+    setInterval(nextSlide, 4000);
   </script>
 </body>
 </html>
